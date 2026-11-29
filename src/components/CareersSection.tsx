@@ -329,8 +329,8 @@ export function CareersSection() {
                   verified_user
                 </span>
                 <p className="font-mono text-[11px] text-on-surface-variant leading-snug">
-                  Qualified Teach &amp; Academy Support members receive verified platform node
-                  contributor access to add &amp; manage authorized ecosystem sites.
+                  Selected Teach &amp; Academy Support members collaborate directly with Founding
+                  Director Mustaqeem Shaikh on Deen Hijrah Academia cohorts and curriculum.
                 </p>
               </div>
 

@@ -6,11 +6,7 @@
   "outputDirectory": "dist",
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "/api/$1"
-    },
-    {
-      "source": "/((?!api/|src/assets/|assets/).*)",
+      "source": "/((?!api/|src/assets/|assets/|favicon\\.svg).*)",
       "destination": "/index.html"
     }
   ],

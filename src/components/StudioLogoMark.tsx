@@ -7,7 +7,7 @@ interface StudioLogoMarkProps {
   className?: string;
 }
 
-const DRAW_EASE = [0.16, 1, 0.3, 1] as const;
+const DRAW_EASE = [0.42, 0, 0.22, 1] as const;
 
 export function StudioLogoMark({
   size = 28,
@@ -128,37 +128,37 @@ export function StudioLogoMark({
         strokeOpacity="0.65"
         initial={{ pathLength: 0, opacity: 0 }}
         animate={{ pathLength: 1, opacity: 1 }}
-        transition={{ duration: 0.75, ease: DRAW_EASE }}
+        transition={{ duration: 1.4, ease: DRAW_EASE }}
       />
 
       {/* Cardinal Micro Triangles snapping inward */}
       <motion.polygon
         points="40,3 43,9 37,9"
         fill={brassStroke}
-        initial={{ opacity: 0, y: -6 }}
+        initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay: 0.55, ease: DRAW_EASE }}
+        transition={{ duration: 0.7, delay: 1.75, ease: DRAW_EASE }}
       />
       <motion.polygon
         points="40,77 43,71 37,71"
         fill={brassStroke}
-        initial={{ opacity: 0, y: 6 }}
+        initial={{ opacity: 0, y: 8 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.45, delay: 0.55, ease: DRAW_EASE }}
+        transition={{ duration: 0.7, delay: 1.75, ease: DRAW_EASE }}
       />
       <motion.polygon
         points="3,40 9,37 9,43"
         fill={sageFill}
-        initial={{ opacity: 0, x: -6 }}
+        initial={{ opacity: 0, x: -8 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.45, delay: 0.62, ease: DRAW_EASE }}
+        transition={{ duration: 0.7, delay: 1.9, ease: DRAW_EASE }}
       />
       <motion.polygon
         points="77,40 71,37 71,43"
         fill={sageFill}
-        initial={{ opacity: 0, x: 6 }}
+        initial={{ opacity: 0, x: 8 }}
         animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.45, delay: 0.62, ease: DRAW_EASE }}
+        transition={{ duration: 0.7, delay: 1.9, ease: DRAW_EASE }}
       />
 
       {/* Interlocking Najma Square 1 */}
@@ -172,7 +172,7 @@ export function StudioLogoMark({
         strokeWidth="1.75"
         initial={{ pathLength: 0, opacity: 0 }}
         animate={{ pathLength: 1, opacity: 1 }}
-        transition={{ duration: 0.7, delay: 0.1, ease: DRAW_EASE }}
+        transition={{ duration: 1.2, delay: 0.35, ease: DRAW_EASE }}
       />
 
       {/* Interlocking Najma Square 2 (45deg rotated) */}
@@ -187,7 +187,7 @@ export function StudioLogoMark({
         strokeWidth="1.75"
         initial={{ pathLength: 0, opacity: 0 }}
         animate={{ pathLength: 1, opacity: 1 }}
-        transition={{ duration: 0.7, delay: 0.24, ease: DRAW_EASE }}
+        transition={{ duration: 1.2, delay: 0.75, ease: DRAW_EASE }}
       />
 
       {/* Inner Pointed Islamic Arch */}
@@ -198,7 +198,7 @@ export function StudioLogoMark({
         strokeLinejoin="round"
         initial={{ pathLength: 0, opacity: 0 }}
         animate={{ pathLength: 1, opacity: 1 }}
-        transition={{ duration: 0.65, delay: 0.4, ease: DRAW_EASE }}
+        transition={{ duration: 1.1, delay: 1.15, ease: DRAW_EASE }}
       />
 
       {/* Architectural Monogram 'H' Pillars & Crossbar */}
@@ -212,7 +212,7 @@ export function StudioLogoMark({
         strokeLinecap="round"
         initial={{ pathLength: 0, opacity: 0 }}
         animate={{ pathLength: 1, opacity: 1 }}
-        transition={{ duration: 0.4, delay: 0.6, ease: DRAW_EASE }}
+        transition={{ duration: 0.65, delay: 1.65, ease: DRAW_EASE }}
       />
       <motion.line
         x1="45.5"
@@ -224,7 +224,7 @@ export function StudioLogoMark({
         strokeLinecap="round"
         initial={{ pathLength: 0, opacity: 0 }}
         animate={{ pathLength: 1, opacity: 1 }}
-        transition={{ duration: 0.4, delay: 0.65, ease: DRAW_EASE }}
+        transition={{ duration: 0.65, delay: 1.8, ease: DRAW_EASE }}
       />
       <motion.line
         x1="34.5"
@@ -236,7 +236,7 @@ export function StudioLogoMark({
         strokeLinecap="round"
         initial={{ pathLength: 0, opacity: 0 }}
         animate={{ pathLength: 1, opacity: 1 }}
-        transition={{ duration: 0.35, delay: 0.75, ease: DRAW_EASE }}
+        transition={{ duration: 0.55, delay: 2.05, ease: DRAW_EASE }}
       />
 
       {/* Apex Brass Triangle */}
@@ -245,7 +245,7 @@ export function StudioLogoMark({
         fill={brassStroke}
         initial={{ scale: 0, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
-        transition={{ duration: 0.35, delay: 0.85, ease: DRAW_EASE }}
+        transition={{ duration: 0.55, delay: 2.3, ease: DRAW_EASE }}
       />
     </svg>
   );

@@ -20,6 +20,7 @@ const FLAGSHIP_PLATFORM = INITIAL_PLATFORMS[0];
 
 export default function App() {
   const [preloaderVisible, setPreloaderVisible] = useState(true);
+  const [siteLoaded, setSiteLoaded] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('platforms');
   const [isFounder, setIsFounder] = useState(false);
   const [founderAuthOpen, setFounderAuthOpen] = useState(false);
@@ -88,8 +89,12 @@ export default function App() {
     setIsFounder(false);
   };
 
+  // Mount the website only after the logo reveal completes
   const handlePreloaderComplete = useCallback(() => {
-    setPreloaderVisible(false);
+    setSiteLoaded(true);
+    window.requestAnimationFrame(() => {
+      setPreloaderVisible(false);
+    });
   }, []);
 
   const handleNavigate = (sectionId: string) => {
@@ -101,6 +106,8 @@ export default function App() {
   };
 
   useEffect(() => {
+    if (!siteLoaded) return;
+
     const sectionIds = ['platforms', 'programs', 'about', 'philosophy', 'journal'];
     const observer = new IntersectionObserver(
       (entries) => {
@@ -119,52 +126,54 @@ export default function App() {
     }
 
     return () => observer.disconnect();
-  }, []);
+  }, [siteLoaded]);
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-surface text-on-surface relative transition-colors duration-200">
-        <LogoPreloader
-          visible={preloaderVisible}
-          onComplete={handlePreloaderComplete}
-        />
+    <div className="min-h-screen bg-surface text-on-surface relative transition-colors duration-200">
+      <LogoPreloader
+        visible={preloaderVisible}
+        onComplete={handlePreloaderComplete}
+      />
 
-        <GeometricCanvas />
+      {siteLoaded && (
+        <MotionConfig reducedMotion="user">
+          <GeometricCanvas />
 
-        <Header activeSection={activeSection} onNavigate={handleNavigate} />
+          <Header activeSection={activeSection} onNavigate={handleNavigate} />
 
-        <main className="relative z-10 w-full pt-20 bg-transparent min-h-[calc(100vh-80px)]">
-          <div className="flex flex-col w-full">
-            <HeroShowcase
-              onNavigate={handleNavigate}
-              introReady={!preloaderVisible}
-              isFounder={isFounder}
-            />
-            <ImpactStrip />
-            <PlatformsSection platform={FLAGSHIP_PLATFORM} />
-            <ProgramsSection />
-            <CareersSection />
-            <ManifestoSection />
-            <DispatchesSection platform={FLAGSHIP_PLATFORM} />
-          </div>
-        </main>
+          <main className="relative z-10 w-full pt-20 bg-transparent min-h-[calc(100vh-80px)]">
+            <div className="flex flex-col w-full">
+              <HeroShowcase
+                onNavigate={handleNavigate}
+                introReady={!preloaderVisible}
+                isFounder={isFounder}
+              />
+              <ImpactStrip />
+              <PlatformsSection platform={FLAGSHIP_PLATFORM} />
+              <ProgramsSection />
+              <CareersSection />
+              <ManifestoSection />
+              <DispatchesSection platform={FLAGSHIP_PLATFORM} />
+            </div>
+          </main>
 
-        <Footer
-          onNavigate={handleNavigate}
-          platform={FLAGSHIP_PLATFORM}
-          theme={theme}
-          onSetTheme={setTheme}
-          isFounder={isFounder}
-          onOpenFounderAuth={() => setFounderAuthOpen(true)}
-          onLockFounder={handleLockFounder}
-        />
+          <Footer
+            onNavigate={handleNavigate}
+            platform={FLAGSHIP_PLATFORM}
+            theme={theme}
+            onSetTheme={setTheme}
+            isFounder={isFounder}
+            onOpenFounderAuth={() => setFounderAuthOpen(true)}
+            onLockFounder={handleLockFounder}
+          />
 
-        <FounderAuthModal
-          isOpen={founderAuthOpen}
-          onClose={() => setFounderAuthOpen(false)}
-          onAuthenticated={handleFounderAuthenticated}
-        />
-      </div>
-    </MotionConfig>
+          <FounderAuthModal
+            isOpen={founderAuthOpen}
+            onClose={() => setFounderAuthOpen(false)}
+            onAuthenticated={handleFounderAuthenticated}
+          />
+        </MotionConfig>
+      )}
+    </div>
   );
 }

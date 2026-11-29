@@ -1,11 +1,5 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { verifyFounderToken } from './verify.ts';
-
-function sendJson(res: ServerResponse, status: number, body: unknown) {
-  res.statusCode = status;
-  res.setHeader('Content-Type', 'application/json');
-  res.end(JSON.stringify(body));
-}
+import { sendJson, verifyFounderToken } from './_auth';
 
 export default function handler(req: IncomingMessage, res: ServerResponse) {
   if (req.method !== 'GET') {
@@ -13,8 +7,8 @@ export default function handler(req: IncomingMessage, res: ServerResponse) {
     return;
   }
 
-  const configuredPasskey = process.env.FOUNDER_PASSKEY;
-  if (!configuredPasskey || configuredPasskey.trim().length < 6) {
+  const configuredPasskey = process.env.FOUNDER_PASSKEY?.trim();
+  if (!configuredPasskey || configuredPasskey.length < 6) {
     sendJson(res, 200, { authorized: false, configured: false });
     return;
   }

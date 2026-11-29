@@ -1,6 +1,14 @@
 import { RotateCcw, Upload, Volume2, VolumeX } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChangeEvent, DragEvent, MouseEvent, useEffect, useRef, useState } from 'react';
+import {
+  ChangeEvent,
+  DragEvent,
+  KeyboardEvent,
+  MouseEvent,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { FILM_CHAPTERS } from '../data/studioData';
 import {
   clearHomepageVideo,
@@ -182,6 +190,17 @@ export function HeroShowcase({ onNavigate, introReady, isFounder }: HeroShowcase
     }
   };
 
+  const handleProgressKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    const delta = e.key === 'ArrowRight' ? 5 : -5;
+    const targetSec = Math.max(0, Math.min(totalDuration, elapsedSeconds + delta));
+    setElapsedSeconds(targetSec);
+    if (videoUrl && videoRef.current) {
+      videoRef.current.currentTime = targetSec;
+    }
+  };
+
   const handleSelectChapter = (chapterId: string, pct: number, defaultSec: number) => {
     setActiveChapterId(chapterId);
     if (videoUrl && videoRef.current && totalDuration > 0) {
@@ -339,6 +358,8 @@ export function HeroShowcase({ onNavigate, introReady, isFounder }: HeroShowcase
                     else setActiveChapterId('ummah-global');
                   }
                 }}
+                onPlay={() => setIsPlaying(true)}
+                onPause={() => setIsPlaying(false)}
                 onEnded={() => setIsPlaying(false)}
                 className="w-full h-full object-cover cursor-pointer"
               />
@@ -493,6 +514,7 @@ export function HeroShowcase({ onNavigate, introReady, isFounder }: HeroShowcase
                 aria-valuemax={100}
                 tabIndex={0}
                 onClick={handleProgressScrub}
+                onKeyDown={handleProgressKeyDown}
                 className="w-full h-1.5 bg-white/20 rounded-full overflow-hidden cursor-pointer group/bar"
               >
                 <div
