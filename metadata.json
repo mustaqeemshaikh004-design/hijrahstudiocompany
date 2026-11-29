@@ -1,0 +1,6 @@
+{
+  "name": "Hijrah Studio — Architectural Digital Platforms",
+  "description": "Hijrah Studio designs, builds, and scales independent digital institutions—bridging timeless Islamic scholarship with modern web architecture.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
