@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { CareersSection } from './components/CareersSection';
 import { DispatchesSection } from './components/DispatchesSection';
 import { Footer } from './components/Footer';
+import { FounderAuthModal } from './components/FounderAuthModal';
 import { GeometricCanvas } from './components/GeometricCanvas';
 import { Header } from './components/Header';
 import { HeroShowcase } from './components/HeroShowcase';
@@ -14,11 +15,14 @@ import { ProgramsSection } from './components/ProgramsSection';
 import { INITIAL_PLATFORMS } from './data/studioData';
 
 const THEME_STORAGE_KEY = 'hijrah_studio_theme';
+const FOUNDER_TOKEN_KEY = 'hijrah_founder_token';
 const FLAGSHIP_PLATFORM = INITIAL_PLATFORMS[0];
 
 export default function App() {
   const [preloaderVisible, setPreloaderVisible] = useState(true);
   const [activeSection, setActiveSection] = useState<string>('platforms');
+  const [isFounder, setIsFounder] = useState(false);
+  const [founderAuthOpen, setFounderAuthOpen] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>(() => {
     try {
       const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
@@ -37,6 +41,52 @@ export default function App() {
       // Ignore storage write errors
     }
   }, [theme]);
+
+  // Verify existing founder session token against server endpoint
+  useEffect(() => {
+    let active = true;
+    const token = window.sessionStorage.getItem(FOUNDER_TOKEN_KEY);
+    if (!token) return;
+
+    fetch('/api/founder/session', {
+      headers: { Authorization: `Bearer ${token}` },
+    })
+      .then((res) => res.json())
+      .then((data: { authorized?: boolean }) => {
+        if (!active) return;
+        if (data.authorized) {
+          setIsFounder(true);
+        } else {
+          window.sessionStorage.removeItem(FOUNDER_TOKEN_KEY);
+          setIsFounder(false);
+        }
+      })
+      .catch(() => {
+        // Keep locked on verification failure
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleFounderAuthenticated = (token: string) => {
+    try {
+      window.sessionStorage.setItem(FOUNDER_TOKEN_KEY, token);
+    } catch {
+      // Ignore sessionStorage errors
+    }
+    setIsFounder(true);
+  };
+
+  const handleLockFounder = () => {
+    try {
+      window.sessionStorage.removeItem(FOUNDER_TOKEN_KEY);
+    } catch {
+      // Ignore sessionStorage errors
+    }
+    setIsFounder(false);
+  };
 
   const handlePreloaderComplete = useCallback(() => {
     setPreloaderVisible(false);
@@ -88,6 +138,7 @@ export default function App() {
             <HeroShowcase
               onNavigate={handleNavigate}
               introReady={!preloaderVisible}
+              isFounder={isFounder}
             />
             <ImpactStrip />
             <PlatformsSection platform={FLAGSHIP_PLATFORM} />
@@ -103,6 +154,15 @@ export default function App() {
           platform={FLAGSHIP_PLATFORM}
           theme={theme}
           onSetTheme={setTheme}
+          isFounder={isFounder}
+          onOpenFounderAuth={() => setFounderAuthOpen(true)}
+          onLockFounder={handleLockFounder}
+        />
+
+        <FounderAuthModal
+          isOpen={founderAuthOpen}
+          onClose={() => setFounderAuthOpen(false)}
+          onAuthenticated={handleFounderAuthenticated}
         />
       </div>
     </MotionConfig>

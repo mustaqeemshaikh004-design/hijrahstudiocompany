@@ -1,4 +1,4 @@
-import { Moon, Sun } from 'lucide-react';
+import { Lock, Moon, ShieldCheck, Sun } from 'lucide-react';
 import { FormEvent, useState } from 'react';
 import { StudioPlatform } from '../types/studio';
 import { StudioLogoMark } from './StudioLogoMark';
@@ -8,6 +8,9 @@ interface FooterProps {
   platform: StudioPlatform;
   theme: 'light' | 'dark';
   onSetTheme: (theme: 'light' | 'dark') => void;
+  isFounder: boolean;
+  onOpenFounderAuth: () => void;
+  onLockFounder: () => void;
 }
 
 export function Footer({
@@ -15,6 +18,9 @@ export function Footer({
   platform,
   theme,
   onSetTheme,
+  isFounder,
+  onOpenFounderAuth,
+  onLockFounder,
 }: FooterProps) {
   const [footerEmail, setFooterEmail] = useState('');
   const [footerSubscribed, setFooterSubscribed] = useState(false);
@@ -50,36 +56,59 @@ export function Footer({
               Active Studio Operations · Global Remote
             </span>
 
-            {/* User-Facing Light / Dark Theme Toggle */}
-            <div className="inline-flex items-center gap-1 p-1 rounded-full bg-surface-container-low border border-outline-variant/70">
-              <button
-                type="button"
-                aria-pressed={theme === 'light'}
-                aria-label="Switch to light theme"
-                onClick={() => onSetTheme('light')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                  theme === 'light'
-                    ? 'bg-primary text-on-primary shadow-sm'
-                    : 'text-on-surface-variant hover:text-on-surface'
-                }`}
-              >
-                <Sun className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Light</span>
-              </button>
-              <button
-                type="button"
-                aria-pressed={theme === 'dark'}
-                aria-label="Switch to dark theme"
-                onClick={() => onSetTheme('dark')}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                  theme === 'dark'
-                    ? 'bg-primary text-on-primary shadow-sm'
-                    : 'text-on-surface-variant hover:text-on-surface'
-                }`}
-              >
-                <Moon className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Dark</span>
-              </button>
+            <div className="flex flex-wrap items-center gap-3">
+              {/* User-Facing Light / Dark Theme Toggle */}
+              <div className="inline-flex items-center gap-1 p-1 rounded-full bg-surface-container-low border border-outline-variant/70">
+                <button
+                  type="button"
+                  aria-pressed={theme === 'light'}
+                  aria-label="Switch to light theme"
+                  onClick={() => onSetTheme('light')}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    theme === 'light'
+                      ? 'bg-primary text-on-primary shadow-sm'
+                      : 'text-on-surface-variant hover:text-on-surface'
+                  }`}
+                >
+                  <Sun className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Light</span>
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={theme === 'dark'}
+                  aria-label="Switch to dark theme"
+                  onClick={() => onSetTheme('dark')}
+                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+                    theme === 'dark'
+                      ? 'bg-primary text-on-primary shadow-sm'
+                      : 'text-on-surface-variant hover:text-on-surface'
+                  }`}
+                >
+                  <Moon className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Dark</span>
+                </button>
+              </div>
+
+              {/* Discreet Founder-Only Access Control */}
+              {isFounder ? (
+                <button
+                  type="button"
+                  onClick={onLockFounder}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-secondary-container text-on-secondary-container border border-outline-variant/60 text-xs font-medium hover:opacity-90 transition-opacity whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Founder Mode · Lock</span>
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  onClick={onOpenFounderAuth}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-surface-container-low text-on-surface-variant hover:text-on-surface border border-outline-variant/70 text-xs font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span>Founder Access</span>
+                </button>
+              )}
             </div>
           </div>
 
