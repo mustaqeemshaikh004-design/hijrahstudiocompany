@@ -1,10 +1,28 @@
+import crypto from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import {
-  createFounderToken,
-  DEFAULT_FOUNDER_EMAIL,
-  safeEqual,
-  sendJson,
-} from './_auth';
+
+const DEFAULT_FOUNDER_EMAIL = 'mustaqeemshaikh004@gmail.com';
+const TOKEN_TTL_MS = 1000 * 60 * 60 * 24; // 24 hours
+
+function safeEqual(a: string, b: string): boolean {
+  const bufA = Buffer.from(a, 'utf8');
+  const bufB = Buffer.from(b, 'utf8');
+  if (bufA.length !== bufB.length) return false;
+  return crypto.timingSafeEqual(bufA, bufB);
+}
+
+function createFounderToken(email: string, secret: string): string {
+  const exp = Date.now() + TOKEN_TTL_MS;
+  const payload = Buffer.from(JSON.stringify({ email, exp }), 'utf8').toString('base64url');
+  const sig = crypto.createHmac('sha256', secret).update(payload).digest('base64url');
+  return `${payload}.${sig}`;
+}
+
+function sendJson(res: ServerResponse, status: number, body: unknown) {
+  res.statusCode = status;
+  res.setHeader('Content-Type', 'application/json');
+  res.end(JSON.stringify(body));
+}
 
 async function readJsonBody(
   req: IncomingMessage & { body?: unknown }

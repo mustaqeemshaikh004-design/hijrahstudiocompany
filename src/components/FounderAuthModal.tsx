@@ -33,13 +33,23 @@ export function FounderAuthModal({
         body: JSON.stringify({ email: email.trim(), passkey }),
       });
 
-      const data = (await response.json()) as {
+      const rawText = await response.text();
+      let data: {
         authorized?: boolean;
         configured?: boolean;
         token?: string;
         email?: string;
         error?: string;
-      };
+      } = {};
+
+      try {
+        data = rawText ? (JSON.parse(rawText) as typeof data) : {};
+      } catch {
+        setErrorMsg(
+          `Verification service returned an unexpected response (HTTP ${response.status}). Redeploy or restart the server and ensure FOUNDER_PASSKEY is set.`
+        );
+        return;
+      }
 
       if (!response.ok || !data.authorized || !data.token) {
         if (data.configured === false) {
@@ -53,7 +63,7 @@ export function FounderAuthModal({
       onAuthenticated(data.token, data.email || email.trim());
       onClose();
     } catch {
-      setErrorMsg('Unable to reach verification service. Ensure the server is running.');
+      setErrorMsg('Network error reaching verification service. Check your connection and try again.');
     } finally {
       setSubmitting(false);
     }
